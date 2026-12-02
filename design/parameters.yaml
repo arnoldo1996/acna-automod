@@ -1,0 +1,93 @@
+# ACNA AUTOMOD parameter manifest (v0.1.0)
+# Lane and slot entries are templates. n is 1-based.
+version: 1
+product: ACNA AUTOMOD
+bundle_id: audio.acna.automod
+plugin_code: AcAm
+parameter_count: 111
+
+enums:
+  generator:
+    - Chaos
+    - Neuro
+    - Reflector
+    - S & H
+    - Drift
+    - Fractal
+  division:
+    - 1/4
+    - 1/8
+    - 1/16
+    - 1/32
+    - 1/4.
+    - 1/8.
+    - 1/16.
+    - 1/4T
+    - 1/8T
+    - 1/16T
+    - 1/2
+    - 1/1
+    - 2 Bar
+    - 4 Bar
+    - 8 Bar
+    - 16 Bar
+  polarity:
+    - Unipolar
+    - Invert
+    - Bipolar
+  stamp:
+    - Chaos
+    - Neuro
+    - Reflector
+    - S & H
+
+groups:
+  global:
+    - { id: g_amount,        name: Amount,        type: float,  min: 0,    max: 100,  default: 50,  unit: "%" }
+    - { id: g_rate,          name: Global Rate,   type: float,  min: 0.25, max: 4.0,  default: 1.0, unit: "x", skew_centre: 1.0 }
+    - { id: g_smooth,        name: Global Smooth, type: float,  min: 0,    max: 250,  default: 20,  unit: "ms" }
+    - { id: g_seed,          name: Seed,          type: int,    min: 0,    max: 9999, default: 1 }
+    - { id: g_input,         name: Input,         type: float,  min: -24,  max: 24,   default: 0,   unit: "dB" }
+    - { id: g_output,        name: Output,        type: float,  min: -24,  max: 24,   default: 0,   unit: "dB" }
+    - { id: g_bypass,        name: Bypass,        type: bool,   default: false }
+    - { id: g_tempo_sync,    name: Tempo Sync,    type: bool,   default: true }
+    - { id: g_bpm,           name: BPM,           type: float,  min: 20,   max: 300,  default: 120, unit: "BPM" }
+    - { id: g_gen_preset,    name: Generator,     type: choice, enum: stamp, default: Chaos }
+    - { id: g_trig_generate, name: Generate,      type: trigger, default: false }
+    - { id: g_trig_randomise,name: Randomise,     type: trigger, default: false }
+    - { id: g_trig_mutate,   name: Mutate,        type: trigger, default: false }
+    - { id: g_trig_prism,    name: Prism,         type: trigger, default: false }
+    - { id: g_trig_route,    name: Scatter,       type: trigger, default: false }
+
+  slots:
+    template: "s{n}_*"
+    n: 1..4
+    parameters:
+      - { id: "s{n}_enabled", name: "Slot {n} On",   type: bool,  default: true }
+      - { id: "s{n}_gain",    name: "Slot {n} Gain", type: float, min: -24, max: 24, default: 0, unit: "dB" }
+
+  lanes:
+    template: "l{n}_*"
+    n: 1..8
+    parameters:
+      - { id: "l{n}_enabled",  name: "Lane On {n}",  type: bool,   default: "true for n<=2" }
+      - { id: "l{n}_gen",      name: "Generator {n}",type: choice, enum: generator, default: Chaos }
+      - { id: "l{n}_rate",     name: "Rate {n}",     type: choice, enum: division,  default: 1/16 }
+      - { id: "l{n}_depth",    name: "Depth {n}",    type: float,  min: -100, max: 100, default: 40, unit: "%" }
+      - { id: "l{n}_base",     name: "Base {n}",     type: float,  min: 0, max: 1, default: 0.5 }
+      - { id: "l{n}_phase",    name: "Phase {n}",    type: float,  min: 0, max: 1, default: 0 }
+      - { id: "l{n}_polarity", name: "Polarity {n}", type: choice, enum: polarity, default: Unipolar }
+      - { id: "l{n}_smooth",   name: "Smooth {n}",   type: float,  min: 0, max: 250, default: 20, unit: "ms" }
+      - { id: "l{n}_seed",     name: "Seed {n}",     type: int,    min: 0, max: 9999, default: "137*(n-1)+11" }
+      - { id: "l{n}_slot",     name: "Dest Slot {n}", type: int,   min: 0, max: 3, default: 0 }
+      - { id: "l{n}_param",    name: "Dest Param {n}",type: int,   min: -1, max: 2047, default: -1 }
+
+structural_state:
+  - chain slot plugin description (PluginDescription XML)
+  - chain slot plugin state (base64)
+  - selected lane (UI only)
+
+files:
+  presets: "<Documents>/ACNA Audio/AUTOMOD/Presets/*.automod"
+  plugin_list: "<Documents>/ACNA Audio/AUTOMOD/Plugins.xml"
+  dead_mans_pedal: "<Documents>/ACNA Audio/AUTOMOD/RecentlyCrashedPluginsList"
