@@ -20,7 +20,8 @@ class ChainSlotRow;
 
 //==============================================================================
 class AutomodEditor final : public juce::AudioProcessorEditor,
-                            private juce::Timer
+                            private juce::Timer,
+                            private theme::BrandPaletteBootstrap
 {
 public:
     explicit AutomodEditor (AutomodProcessor& processor);

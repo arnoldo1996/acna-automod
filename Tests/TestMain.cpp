@@ -1,4 +1,4 @@
-/*
+﻿/*
     ACNA AUTOMOD headless test suite.
 
     Covers the parts that do not require a third-party VST3: parameter surface,
@@ -80,6 +80,7 @@ static int renderUiSnapshot (const juce::File& out)
     std::cout << "UI: painted" << std::endl;
 
     out.getParentDirectory().createDirectory();
+    out.deleteFile();
 
     juce::FileOutputStream stream (out);
 
@@ -401,3 +402,5 @@ int main (int argc, char** argv)
 
     return failures == 0 ? 0 : 1;
 }
+
+

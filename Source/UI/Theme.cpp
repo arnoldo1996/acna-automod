@@ -1,4 +1,4 @@
-#include "UI/Theme.h"
+﻿#include "UI/Theme.h"
 
 namespace acna::automod::theme
 {
@@ -75,6 +75,11 @@ void drawChip (juce::Graphics& g, juce::Rectangle<int> b, const juce::String& la
 
 //==============================================================================
 AutomodLookAndFeel::AutomodLookAndFeel()
+{
+    refreshColours();
+}
+
+void AutomodLookAndFeel::refreshColours()
 {
     setColour (juce::ResizableWindow::backgroundColourId, bg);
     setColour (juce::TextButton::buttonColourId, panelAlt);
@@ -310,3 +315,6 @@ juce::Font AutomodLookAndFeel::getPopupMenuFont()
 }
 
 } // namespace acna::automod::theme
+
+
+

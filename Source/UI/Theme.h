@@ -7,8 +7,8 @@ namespace acna::automod::theme
 {
 
 //==============================================================================
-// AUTOMOD "Signal Console" palette: near-black navy, electric cyan, hot magenta
-// and amber. Deliberately distinct from SHIFTR's pine/lime console.
+// AUTOMOD "Signal Console" palette on Brand System V1: obsidian and carbon
+// surfaces, copper parent accent and the teal-slate product secondary.
 //==============================================================================
 inline  juce::Colour bg         { 0xff070b12 };
 inline  juce::Colour panel      { 0xff0d1420 };
@@ -21,19 +21,19 @@ inline  juce::Colour textDim    { 0xff8b9ab8 };
 inline  juce::Colour textOff    { 0xff4d5d78 };
 inline  juce::Colour ink        { 0xff04070d };
 
-inline const juce::Colour accent     { 0xff35e0d0 };   // cyan
-inline const juce::Colour accentDim  { 0xff1c7f77 };
-inline const juce::Colour accentSoft { 0xff9ffcf4 };
-inline const juce::Colour accent2    { 0xffff5cae };   // magenta
-inline const juce::Colour amber      { 0xffffc24e };
-inline const juce::Colour ok         { 0xff5ce38a };
-inline const juce::Colour danger     { 0xffff5c6c };
+inline juce::Colour accent     { 0xffa3501e };   // copper
+inline juce::Colour accentDim  { 0xff6e3614 };
+inline juce::Colour accentSoft { 0xffd07a45 };
+inline juce::Colour accent2    { 0xff4a7d8a };   // product secondary
+inline juce::Colour amber      { 0xffd9a441 };
+inline juce::Colour ok         { 0xff6faf7a };
+inline juce::Colour danger     { 0xffb4453b };
 
-inline const juce::Colour laneColours[] = {
-    juce::Colour (0xff35e0d0), juce::Colour (0xffff5cae),
-    juce::Colour (0xffffc24e), juce::Colour (0xff8f9cff),
-    juce::Colour (0xff5ce38a), juce::Colour (0xffff8a5c),
-    juce::Colour (0xffb48cff), juce::Colour (0xff7fd4ff)
+inline juce::Colour laneColours[] = {
+    juce::Colour (0xffa3501e), juce::Colour (0xff4a7d8a),
+    juce::Colour (0xffd9a441), juce::Colour (0xff3c5a9a),
+    juce::Colour (0xff6faf7a), juce::Colour (0xffc98a2e),
+    juce::Colour (0xff8e2f3c), juce::Colour (0xff6f8f7a)
 };
 
 inline juce::Colour laneColour (int lane)
@@ -75,6 +75,9 @@ class AutomodLookAndFeel final : public juce::LookAndFeel_V4
 {
 public:
     AutomodLookAndFeel();
+
+    /** Re-apply the mutable Brand System palette after a mode change. */
+    void refreshColours();
 
     void drawRotarySlider (juce::Graphics&, int x, int y, int width, int height,
                            float sliderPosProportional, float rotaryStartAngle,
@@ -123,6 +126,21 @@ inline void refreshBrandPalette()
     textDim = p.textMuted;
     textOff = p.textFaint;
     ink = p.ink;
+    accent = p.accent;
+    accentDim = p.accentDim;
+    accentSoft = p.accentSoft;
+    accent2 = p.secondary;
+    amber = p.warning;
+    ok = p.success;
+    danger = p.danger;
+    laneColours[0] = p.accent;
+    laneColours[1] = p.secondary;
+    laneColours[2] = p.warning;
+    laneColours[3] = p.success;
+    laneColours[4] = p.accentSoft;
+    laneColours[5] = p.secondarySoft;
+    laneColours[6] = p.danger;
+    laneColours[7] = p.textMuted;
 }
 
 inline struct BrandThemeInit
@@ -134,5 +152,15 @@ inline struct BrandThemeInit
         acna::brandtheme::addListener ([] { refreshBrandPalette(); });
     }
 } brandThemeInit;
+
+/** Guarantees the palette is current before editor members are constructed. */
+struct BrandPaletteBootstrap
+{
+    BrandPaletteBootstrap() { refreshBrandPalette(); }
+};
 } // namespace acna::automod::theme
+
+
+
+
 

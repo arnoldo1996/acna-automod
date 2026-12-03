@@ -777,6 +777,9 @@ bool AutomodEditor::keyPressed (const juce::KeyPress& key)
 {
     if (acna::brandtheme::handleThemeKey (key))
     {
+        theme::refreshBrandPalette();
+        lnf.refreshColours();
+        sendLookAndFeelChange();
         repaint();
         return true;
     }
@@ -805,15 +808,20 @@ void AutomodEditor::paint (juce::Graphics& g)
     acna::brand::drawMark (g, juce::Rectangle<int> (lx, ly + 4, 16, 16).toFloat(),
                            theme::text, theme::accent);
 
+    g.setFont (theme::mono (7.0f));
+    g.setColour (theme::textDim);
+    g.drawText ("ACNA AUDIO", juce::Rectangle<int> (lx + 22, ly + 1, logo.getWidth() - 22, 9),
+                juce::Justification::centredLeft, false);
+
     g.setFont (theme::titleFont (21.0f));
     g.setColour (theme::accent);
-    g.drawText ("AUTOMOD", juce::Rectangle<int> (lx + 22, ly + 10, logo.getWidth() - 22, 24),
+    g.drawText ("AUTOMOD", juce::Rectangle<int> (lx + 22, ly + 12, logo.getWidth() - 22, 24),
                 juce::Justification::centredLeft, true);
 
     g.setFont (theme::mono (8.0f));
     g.setColour (theme::textOff);
     g.drawText ("GENERATIVE AUTOMATION HOST",
-                juce::Rectangle<int> (lx, ly + 35, logo.getWidth(), 11),
+                juce::Rectangle<int> (lx, ly + 38, logo.getWidth(), 11),
                 juce::Justification::centredLeft, true);
 
     // section panels
@@ -951,4 +959,7 @@ void AutomodEditor::resized()
 }
 
 } // namespace acna::automod
+
+
+
 
